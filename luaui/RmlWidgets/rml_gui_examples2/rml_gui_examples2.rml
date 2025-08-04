@@ -1,0 +1,754 @@
+<rml>
+    <head>
+    <title>RML Examples</title>
+
+        <!-- The default styling for html elements, must be imported to be used -->
+        <link type="text/rcss" href="styles2.rcss"/>
+        <link type="text/rcss" href="rml_gui_examples2.rcss"/>
+        <style>
+            .transition-ex-1, .transition-ex-2, .transition-ex-3 {
+                width: 100dp; 
+                height: 100dp; 
+                border: 1dp white;
+                background-color: #444;
+                color: white;
+            }
+            .transition-ex-1 {
+                transition: 2s transform;
+            }
+            .transition-ex-1:hover {
+                transform: rotate(180deg);
+            }
+            .transition-ex-2 {
+                transition: transform 2s, background-color 2s;
+            }
+            .transition-ex-2:hover {
+                transform: rotate(180deg);
+                background-color: #888;
+            }
+            .transition-ex-3 {
+                transition: transform 2s, background-color 2s, color 2s;
+            }
+            .transition-ex-3:hover {
+                transform: rotate(180deg);
+                background-color: #888;
+                color: blue;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-30dp); }
+                60% { transform: translateY(-15dp); }
+            }
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10dp); }
+                20%, 40%, 60%, 80% { transform: translateX(10dp); }
+            }
+        </style>
+    </head>
+    <body data-model="data_model_test3">
+        <handle id="handle" move_target="#document">
+            <div class="container flex-row title-bar" id="main-content">
+                <h3 style="margin: 0.25em">
+                    RmlUi Examples :
+                    <span>{{tab_name2}}</span>
+                </h3>
+                <div class="flex-row">
+                    <button onclick="widget:OnReloadClick()"><!-- Breaks tab_name2 switch -->
+                        Reload Widget
+                    </button><button onclick="document:ReloadStyleSheet()">
+                        Reload Styles
+                    </button>
+                </div>
+            </div>
+        </handle>
+        <tabset><!--  class="container" -->
+            <tab>Basic .rml Elements</tab>
+            <tab>Layout .rml Elements</tab>
+            <tab>Media .rml Elements</tab>
+            <tab>Input .rml Elements</tab>
+            <tab>Basic .rcss Styling</tab>
+            <tab>Animation .rcss Styling</tab>
+            <panel>
+                <div>
+                    <h3>Basic Layout</h3>
+                    <div>div</div>
+                    Horizontal Rule<hr />
+                    <p>paragraph</p>
+                    <span>span</span>
+                    <div class="container">styled 'container' element using a class</div>
+                </div>
+                <h4>Code</h4>
+                <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div&gt;div&lt;/div&gt;
+Horizontal Rule&lt;hr/&gt;
+&lt;p&gt;paragraph&lt;/p&gt;
+&lt;span&gt;span&lt;/span&gt;
+&lt;div class=&quot;container&quot;&gt;styled &quot;container&quot; element using a class&lt;/div&gt;"></textarea>
+            <h3>Text Decoration</h3>
+            <div>
+                <b>Bold </b>
+                <strong>Strong</strong><br />
+                <i>Italic </i>
+                <em>Emphasis</em><br />
+                <u>Underline</u><br />
+                <s>Strikethrough</s><br />
+                <code>code</code><br />
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;b&gt;Bold &lt;/b&gt; &lt;strong&gt;Strong&lt;/strong&gt;&lt;br/&gt;
+&lt;i&gt;Italic &lt;/i&gt; &lt;em&gt;Emphasis&lt;/em&gt;&lt;br/&gt;
+&lt;u&gt;Underline&lt;/u&gt;&lt;br/&gt;
+&lt;s&gt;Strikethrough&lt;/s&gt;&lt;br/&gt;
+&lt;code&gt;code&lt;/code&gt;&lt;br/&gt;
+&lt;pre&gt;
+Preformatted
+    text
+&lt;/pre&gt;"></textarea>
+            <h3>Headings</h3>
+            <div>
+                <div style="display: flex; flex-direction: row; align-items: flex-end; drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;">
+                    <h1>h1</h1>
+                    <h2>h2</h2>
+                    <h3>h3</h3>
+                    <h4>h4</h4>
+                    <h5>h5</h5>
+                    <h6>h6</h6>
+                </div>
+            </div>
+        <h4>Code</h4>
+        <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;display: flex; flex-direction: row; align-items: flex-end;&quot;&gt;
+  &lt;h1&gt;h1&lt;/h1&gt;
+  &lt;h2&gt;h2&lt;/h2&gt;
+  &lt;h3&gt;h3&lt;/h3&gt;
+  &lt;h4&gt;h4&lt;/h4&gt;
+  &lt;h5&gt;h5&lt;/h5&gt;
+  &lt;h6&gt;h6&lt;/h6&gt;
+&lt;/div&gt;"></textarea>
+        </panel>
+        <panel>
+            <h3>Lists</h3>
+            <div>
+                <ol><li>1. ordered lists</li>
+                    <li>2. and</li>
+                    <li>3. unordered lists</li>
+                </ol>
+                <ul>
+                    <li>• both no not have inherent</li>
+                    <li>• bullet points/numbering</li>
+                    <li>• due to RmlUi limitations</li>
+                </ul>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" rows="5" value="&lt;ol&gt;
+  &lt;li&gt;1. ordered lists&lt;/li&gt;
+  &lt;li&gt;2. and&lt;/li&gt;
+  &lt;li&gt;3. unordered lists&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ul&gt;
+  &lt;li&gt;• both no not have inherent&lt;/li&gt;
+  &lt;li&gt;• bullet points/numbering&lt;/li&gt;
+  &lt;li&gt;• due to RmlUi limitations&lt;/li&gt;
+&lt;/ul&gt;"></textarea>
+            <h3>Table</h3>
+            <div><table style="row-gap: 0.5em; column-gap: 0.5em; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">
+                <colgroup>
+                    <col style="background-color: #800000;" />
+                    <col style="background-color: #808080;" />
+                    <col style="background-color: #006600;" />
+                </colgroup>
+                <thead style="background-color: #000000; color: #ffffff;">
+                    <tr>
+                        <th colspan="2" style="text-align: center;">th colspan 2</th>
+                        <th>th</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" style="vertical-align: center; position: relative;">
+                            <div style="height: 58dp; display: flex; justify-content: center; align-items: center;">
+                                <span>td rowspan 2</span>
+                            </div>
+                        </td>
+                        <td>data</td>
+                        <td>data</td>
+                    </tr>
+                    <tr>
+                        <td>data</td>
+                        <td>data</td>
+                    </tr>
+                </tbody>
+                <tfoot style="background-color: #000000; color: #ffffff;">
+                    <tr>
+                        <td>td</td>
+                        <td>td</td>
+                        <td>td</td>
+                    </tr>
+                </tfoot>
+            </table>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;table style=&quot;border: 1dp white; gap: 0.5em;&quot;&gt;
+  &lt;colgroup&gt;
+    &lt;col style=&quot;background-color: maroon;&quot;/&gt;
+    &lt;col style=&quot;background-color: gray;&quot;/&gt;
+    &lt;col style=&quot;background-color: #060;&quot;/&gt;
+  &lt;/colgroup&gt;
+  &lt;thead style=&quot;background-color: black; color: white;&quot;&gt;
+    &lt;tr&gt;
+      &lt;th colspan=&quot;2&quot; style=&quot;text-align: center;&quot;&gt;th colspan 2&lt;/th&gt;
+      &lt;th&gt;th&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td rowspan=&quot;2&quot; style=&quot;position: relative; vertical-align: center;&quot;&gt;
+        &lt;div style=&quot;display: flex; align-items: center; justify-content: center; height: 58dp;&quot;&gt;
+          &lt;span&gt;td rowspan 2&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/td&gt;
+      &lt;td&gt;data&lt;/td&gt;
+      &lt;td&gt;data&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;data&lt;/td&gt;
+      &lt;td&gt;data&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot style=&quot;background-color: black; color: white;&quot;&gt;
+    &lt;tr&gt;
+      &lt;td&gt;td&lt;/td&gt;
+      &lt;td&gt;td&lt;/td&gt;
+      &lt;td&gt;td&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;"></textarea>
+            <h3>Flex Box</h3>
+            <div>
+                <div style="display: flex; gap: 2em; flex-direction: row;">
+                    <div class="container">div</div>
+                    <div class="container">div</div>
+                    <div class="container">div</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;display: flex; flex-direction: row; gap: 2em;&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+  &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+  &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+&lt;/div&gt;"></textarea>
+            <h3>Nested Flex Box</h3>
+            <div>
+                <div style="display: flex; flex-direction: column; gap: 1em;">
+                    <div style="display: flex; flex-direction: row; gap: 1em;">
+                        <div class="container">div</div>
+                        <div class="container">div</div>
+                        <div class="container">div</div>
+                    </div>
+                    <div style="display: flex; flex-direction: row; gap: 1em; justify-content: space-between;">
+                        <div class="container">div</div>
+                        <div class="container">div</div>
+                        <div class="container">div</div>
+                    </div><div style="display: flex; flex-direction: row; gap: 1em; justify-content: flex-end;">
+                        <div class="container">div</div>
+                        <div class="container">div</div>
+                        <div class="container">div</div>
+                    </div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;display: flex; flex-direction: column; gap: 1em;&quot;&gt;
+  &lt;div style=&quot;display: flex; flex-direction: row; gap: 1em;&quot;&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;display: flex; flex-direction: row; gap: 1em; justify-content: space-between;&quot;&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;display: flex; flex-direction: row; gap: 1em; justify-content: flex-end;&quot;&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+    &lt;div class=&quot;container&quot;&gt;div&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;"></textarea>
+            <h3>Wrapping Flex Box</h3>
+            <div>
+                <div style="display: flex; row-gap: 2em; column-gap: 2dp; flex-wrap: wrap; justify-content: center;">
+                    <div class="container" style="min-width: 40%;">div</div>
+                    <div class="container" style="min-width: 40%;">div</div>
+                    <div class="container" style="min-width: 40%;">div</div>
+                    <div class="container" style="min-width: 40%;">div</div>
+                    <div class="container" style="min-width: 40%;">div</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;display: flex; flex-wrap: wrap; gap: 2em 2dp; justify-content: center;&quot;&gt;
+  &lt;div class=&quot;container&quot; style=&quot;min-width: 40%&quot;&gt;div&lt;/div&gt;
+  &lt;div class=&quot;container&quot; style=&quot;min-width: 40%&quot;&gt;div&lt;/div&gt;
+  &lt;div class=&quot;container&quot; style=&quot;min-width: 40%&quot;&gt;div&lt;/div&gt;
+  &lt;div class=&quot;container&quot; style=&quot;min-width: 40%&quot;&gt;div&lt;/div&gt;
+  &lt;div class=&quot;container&quot; style=&quot;min-width: 40%&quot;&gt;div&lt;/div&gt;
+&lt;/div&gt;"></textarea>
+        </panel>
+        <panel>
+            <h3>Images (Relative Paths)</h3>
+            <div>
+                <div style="max-width: 100%;">
+                    <img src="/bitmaps/loadpictures/armada.jpg" style="width: 50%;" />
+                    <img src="/bitmaps/loadpictures/cortex.jpg" style="width: 50%;" />
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="4" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;max-width: 100%&quot;&gt;
+  &lt;img src=&quot;/bitmaps/loadpictures/armada.jpg&quot; style=&quot;width: 50%;&quot;/&gt;
+  &lt;img src=&quot;/bitmaps/loadpictures/cortex.jpg&quot; style=&quot;width: 50%;&quot;/&gt;
+&lt;/div&gt;"></textarea>
+            <h3>Image Texture Examples (Custom Element, Absolute Paths, Tints)</h3>
+            <div>
+                <div style="max-width: 100%;">
+                    <texture src=":t0,1,1:bitmaps/loadpictures/armada.jpg" style="width: 50%;" />
+                    <texture src=":t1,0,1:bitmaps/loadpictures/cortex.jpg" style="width: 50%;" />
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="4" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;max-width: 100%&quot;&gt;
+  &lt;texture src=&quot;:t0,1,1:bitmaps/loadpictures/armada.jpg&quot; style=&quot;width: 50%;&quot;/&gt;
+  &lt;texture src=&quot;:t1,0,1:bitmaps/loadpictures/cortex.jpg&quot; style=&quot;width: 50%;&quot;/&gt;
+&lt;/div&gt;"></textarea>
+            <h3>Texture Types</h3>
+            <div>
+                <div style="display: flex; flex-direction: row;">
+                    <div>
+                        <h5>Build Picture</h5>
+                        <texture src="#101" style="width: 100dp; height: 100dp;" />
+                    </div>
+                    <div>
+                        <h5>Radar Icon</h5>
+                        <texture src="^101" style="width: 100dp; height: 100dp;" />
+                    </div>
+                    <div>
+                        <h5>Color Tex</h5>
+                        <texture src="%101:0" style="width: 100dp; height: 100dp;" />
+                    </div>
+                    <div>
+                        <h5>Other Tex</h5>
+                        <texture src="%101:1" style="width: 100dp; height: 100dp;" />
+                    </div>
+                    <div>
+                        <h5>Heightmap</h5>
+                        <texture src="$heightmap" style="width: 100dp; height: 100dp;" />
+                    </div>
+                    <div>
+                        <h5>Named</h5>
+                        <texture src="luaui/images/backgroundtile.png" style="width: 100dp; height: 100dp;" />
+                    </div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;display: flex; flex-direction: row;&quot;&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Build Picture&lt;/h5&gt;
+    &lt;texture src=&quot;#101&quot; style=&quot;width: 100dp; height: 100dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Radar Icon&lt;/h5&gt;
+    &lt;texture src=&quot;^101&quot; style=&quot;width: 100dp; height: 100dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Color Tex&lt;/h5&gt;
+    &lt;texture src=&quot;%101:0&quot; style=&quot;width: 100dp; height: 100dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Other Tex&lt;/h5&gt;
+    &lt;texture src=&quot;%101:1&quot; style=&quot;width: 100dp; height: 100dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Heightmap&lt;/h5&gt;
+    &lt;texture src=&quot;$heightmap&quot; style=&quot;width: 100dp; height: 100dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Named&lt;/h5&gt;
+    &lt;texture src=&quot;luaui/images/backgroundtile.png&quot; style=&quot;width: 100dp; height: 100dp&quot;/&gt;
+  &lt;/div&gt;
+&lt;/div&gt;"></textarea>
+            <h3>Named Texture Modifiers (Non .dds Only)</h3>
+            <div>
+                <div style="display: flex; flex-direction: row;">
+                    <div>
+                        <h5>Normal</h5>
+                        <texture src="bitmaps/logo.png" />
+                    </div>
+                    <div>
+                        <h5>Inverted</h5>
+                        <texture src=":i:bitmaps/logo.png" />
+                    </div>
+                    <div>
+                        <h5>Tint</h5>
+                        <texture src=":t0.7,1,0.7:bitmaps/logo.png" />
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: row;">
+                    <div>
+                        <h5>Resize</h5>
+                        <texture src=":r256,128:bitmaps/logo.png" />
+                    </div>
+                    <div>
+                        <h5>Nearest Scaling</h5>
+                        <texture src=":n:bitmaps/logo.png" style="width: 128dp; height: 128dp;" />
+                    </div>
+                    <div>
+                        <h5>Linear Scaling</h5>
+                        <texture src=":l:bitmaps/logo.png" style="width: 128dp; height: 128dp;" />
+                    </div>
+                    <div>
+                        <h5>Anisotropic Filter</h5>
+                        <texture src=":a:bitmaps/logo.png" style="width: 128dp; height: 128dp;" />
+                    </div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div style=&quot;display: flex; flex-direction: row;&quot;&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Normal&lt;/h5&gt;
+    &lt;texture src=&quot;bitmaps/logo.png&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Inverted&lt;/h5&gt;
+    &lt;texture src=&quot;:i:bitmaps/logo.png&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Tint&lt;/h5&gt;
+    &lt;texture src=&quot;:t0.7,1,0.7:bitmaps/logo.png&quot;/&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;display: flex; flex-direction: row;&quot;&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Resize&lt;/h5&gt;
+    &lt;texture src=&quot;:r256,128:bitmaps/logo.png&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Nearest Scaling&lt;/h5&gt;
+    &lt;texture src=&quot;:n:bitmaps/logo.png&quot; style=&quot;width: 128dp; height: 128dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Linear Scaling&lt;/h5&gt;
+    &lt;texture src=&quot;:l:bitmaps/logo.png&quot; style=&quot;width: 128dp; height: 128dp&quot;/&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h5&gt;Anisotropic Filter&lt;/h5&gt;
+    &lt;texture src=&quot;:a:bitmaps/logo.png&quot; style=&quot;width: 128dp; height: 128dp&quot;/&gt;
+  &lt;/div&gt;
+&lt;/div&gt;"></textarea>
+        </panel>
+        <panel>
+            <h3>Input Types</h3>
+            <div>
+                <form>
+                    <div>
+                        <label>
+                            <h4>Text Input</h4>
+                            <input type="text" value="Text" style="drag: drag; tab-index: auto; white-space: pre; word-break: break-word; text-transform: none; overflow-y: hidden; clip: auto; overflow-x: hidden;" />
+                        </label>
+                        <label>
+                            <h4>Text Input with maxlength = 10</h4>
+                            <input maxlength="10" size="6.5" type="text" value="1234567890" style="drag: drag; tab-index: auto; white-space: pre; word-break: break-word; text-transform: none; overflow-y: hidden; clip: auto; overflow-x: hidden;" />
+                        </label>
+                        <label>
+                            <h4>Password Input</h4>
+                            <input type="password" value="password" style="drag: drag; tab-index: auto; white-space: pre; word-break: break-word; text-transform: none; overflow-y: hidden; clip: auto; overflow-x: hidden;" />
+                        </label>
+                        <h4>Radio Buttons</h4>
+                        <div style="display: flex; row-gap: 0.5em; column-gap: 0.5em; flex-direction: row;">
+                            <label>
+                                <input name="radio" type="radio" value="1" style="tab-index: auto;" />
+                            1</label>
+                            <label>
+                                <input name="radio" type="radio" value="2" style="tab-index: auto;" />
+                            2</label>
+                            <label>
+                                <input name="radio" type="radio" value="3" style="tab-index: auto;" />
+                            3</label>
+                        </div><h4>Checkboxes</h4>
+                        <div style="display: flex; row-gap: 0.5em; column-gap: 0.5em; flex-direction: row;">
+                            <label>
+                                <input name="checkbox" type="checkbox" value="1" style="tab-index: auto;" />
+                            1</label>
+                            <label>
+                                <input name="checkbox" type="checkbox" value="2" style="tab-index: auto;" />
+                            2</label>
+                            <label>
+                                <input name="checkbox" type="checkbox" value="3" style="tab-index: auto;" />
+                            3</label>
+                        </div>
+                        <label><h4>Range Input</h4>
+                            <input max="100" min="0" step="1" type="range" style="tab-index: auto;" />
+                        </label>
+                        <h4>Button and Submit</h4>
+                        <input type="button" value="button" style="tab-index: auto;">Button</input>
+                        <input type="submit" value="submit" style="tab-index: auto;">Submit</input>
+                    </div>
+                </form>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;form&gt;
+  &lt;div&gt;
+    &lt;label&gt;
+      &lt;h4&gt;Text Input&lt;/h4&gt;
+      &lt;input type=&quot;text&quot; value=&quot;Text&quot;/&gt;
+    &lt;/label&gt;
+    &lt;label&gt;
+      &lt;h4&gt;Text Input with maxlength = 10&lt;/h4&gt;
+      &lt;input type=&quot;text&quot; size=&quot;6.5&quot; maxlength=&quot;10&quot; value=&quot;1234567890&quot;/&gt;
+    &lt;/label&gt;
+    &lt;label&gt;
+      &lt;h4&gt;Password Input&lt;/h4&gt;
+      &lt;input type=&quot;password&quot; value=&quot;password&quot;/&gt;
+    &lt;/label&gt;
+    &lt;h4&gt;Radio Buttons&lt;/h4&gt;
+    &lt;div style=&quot;display: flex; flex-direction: row; gap: 0.5em;&quot;&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;1&quot;/&gt;1&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;2&quot;/&gt;2&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;3&quot;/&gt;3&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;h4&gt;Checkboxes&lt;/h4&gt;
+    &lt;div style=&quot;display: flex; flex-direction: row; gap: 0.5em;&quot;&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox&quot; value=&quot;1&quot;/&gt;1&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox&quot; value=&quot;2&quot;/&gt;2&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox&quot; value=&quot;3&quot;/&gt;3&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;label&gt;
+      &lt;h4&gt;Range Input&lt;/h4&gt;
+      &lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot;/&gt;
+    &lt;/label&gt;
+    &lt;h4&gt;Button and Submit&lt;/h4&gt;
+    &lt;input type=&quot;button&quot; value=&quot;button&quot;&gt;Button&lt;/input&gt;
+    &lt;input type=&quot;submit&quot; value=&quot;submit&quot;&gt;Submit&lt;/input&gt;
+  &lt;/div&gt;
+&lt;/form&gt;"></textarea>
+<h3>Textarea</h3>
+<textarea class="example-code" rows="1" value="&lt;textarea placeholder=&quot;textarea&quot;&gt;&lt;/textarea&gt;"></textarea>
+<h3>Select</h3>
+<div>
+    <select style="tab-index: auto;">
+        <option value="1">Option 1</option>
+        <option value="2">Option 2</option>
+        <option value="3">Option 3</option>
+    </select>
+</div>
+<h4>Code</h4>
+<textarea class="example-code" rows="5" value="&lt;select&gt;
+  &lt;option value=&quot;1&quot;&gt;Option 1&lt;/option&gt;
+  &lt;option value=&quot;2&quot;&gt;Option 2&lt;/option&gt;
+  &lt;option value=&quot;3&quot;&gt;Option 3&lt;/option&gt;
+&lt;/select&gt;"></textarea>
+        </panel>
+        <panel>
+            <h3>Box Model Properties</h3>
+            <div>  
+                <div class="container" style="display: flex; flex-direction: row; align-items: center;">
+                    <div style="background-color: #444444; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">
+                    Sized</div>
+                    <div style="background-color: #444444; border-bottom-color: #ffffff; border-bottom-width: 1dp; border-top-color: #ffffff; border-top-width: 1dp; margin-top: 10dp; margin-bottom: 10dp; border-left-color: #ffffff; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff; margin-right: 10dp; margin-left: 10dp;">
+                    Margin</div>
+                    <div style="background-color: #444444; border-bottom-color: #ffffff; border-bottom-width: 1dp; border-top-color: #ffffff; padding-top: 10dp; padding-bottom: 10dp; border-top-width: 1dp; border-left-color: #ffffff; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff; padding-right: 10dp; padding-left: 10dp;">
+                    Padding</div>
+                    <div style="background-color: #444444; border-bottom-color: #ffffff; border-top-left-radius: 10dp; border-bottom-right-radius: 10dp; border-bottom-width: 1dp; border-top-color: #ffffff; border-top-width: 1dp; border-bottom-left-radius: 10dp; border-left-color: #ffffff; border-top-right-radius: 10dp; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff;">
+                    Border Radius</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div class=&quot;container&quot; style=&quot;display: flex; flex-direction: row; align-items: center;&quot;&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #444&quot;&gt;Sized&lt;/div&gt;
+      &lt;div style=&quot;border: 1dp white; margin: 10dp; background-color: #444&quot;&gt;Margin&lt;/div&gt;
+      &lt;div style=&quot;border: 1dp white; padding: 10dp; background-color: #444&quot;&gt;Padding&lt;/div&gt;
+      &lt;div style=&quot;border: 1dp white; border-radius: 10dp; background-color: #444&quot;&gt;Border Radius&lt;/div&gt;
+    &lt;/div&gt; "></textarea>
+            <h3>Box Shadow Property</h3>
+            <div>
+                <div class="container" style="background-color: #ffffff; display: flex; padding-top: 50dp; padding-right: 8dp; padding-bottom: 50dp; flex-direction: row; padding-left: 8dp;">
+                    <div style="background-color: #555555; width: 100dp; border-bottom-color: #ffffff; border-bottom-width: 1dp; border-top-color: #ffffff; border-top-width: 1dp; height: 100dp; border-left-color: #ffffff; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff; box-shadow: #000000 10dp 10dp 6dp 10dp; margin-right: 30dp;">
+                    Box Shadow</div>
+                    <div style="background-color: #555555; width: 100dp; border-bottom-color: #ffffff; border-bottom-width: 1dp; border-top-color: #ffffff; border-top-width: 1dp; margin-bottom: 100dp; height: 100dp; border-left-color: #ffffff; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff; box-shadow: #ff6666 30dp 30dp 0px 0px, #cc8888 60dp 60dp 0px 0px, #bbaaaa 90dp 90dp 0px 0px, #ffffaacc 0px 0px 0.8em 8dp inset;">
+                    Multiple Box Shadows
+                    </div>
+                    <div style="background-color: #555555; width: 100dp; border-bottom-color: #ffffff; border-bottom-width: 1dp; border-top-color: #ffffff; border-top-width: 1dp; margin-top: 100dp; margin-bottom: 100dp; height: 100dp; border-left-color: #ffffff; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff; box-shadow: #ff0000 40dp 30dp 25dp 0dp, #0000ff -40dp -30dp 45dp 0dp, #00ff0088 -60dp 70dp 60dp 0dp, #333333aa 0dp 0dp 30dp 15dp inset; margin-left: 100dp;">
+                    Blurry Box Shadows</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div class=&quot;container&quot; style=&quot;display: flex; flex-direction: row; padding: 50dp 8dp; background-color: white;&quot;&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #555; 
+        box-shadow: 10dp 10dp 6dp 10dp black; margin-right: 30dp;&quot;
+      &gt;
+        Box Shadow
+      &lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #555;
+        box-shadow:
+          #f66 30dp 30dp 0 0,
+          #c88 60dp 60dp 0 0,
+          #baa 90dp 90dp 0 0,
+          #ffac 0 0 .8em 8dp inset;
+        margin-bottom: 100dp;&quot;
+      &gt;
+        Multiple Box Shadows
+      &lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #555;
+        box-shadow:
+          #f00f  40dp  30dp 25dp 0dp,
+          #00ff -40dp -30dp 45dp 0dp,
+          #0f08 -60dp  70dp 60dp 0dp,
+          #333a  0dp  0dp 30dp 15dp inset;
+        margin-top: 100dp;
+        margin-left: 100dp;
+        margin-bottom: 100dp;&quot;
+      &gt;
+        Blurry Box Shadows
+      &lt;/div&gt;
+    &lt;/div&gt; "></textarea>
+            <h3>Text Properties</h3>
+            <div>
+                <div class="container" style="display: flex; flex-direction: row; align-items: center;">
+                    <div style="font-weight: bold; background-color: #444444; width: 100dp; border-bottom-color: #ffffff; border-bottom-width: 1dp; border-top-color: #ffffff; border-top-width: 1dp; font-size: 24dp; color: #ffffff; height: 100dp; border-left-color: #ffffff; border-right-width: 1dp; border-left-width: 1dp; border-right-color: #ffffff;">
+                    Font Size &amp; Weight</div>
+                    <div style="background-color: #444444; line-height: 2; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">
+                    Line Height</div>
+                    <div style="text-align: center; background-color: #444444; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">
+                    Text Align</div>
+                    <div style="text-decoration: underline; background-color: #444444; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">
+                    Text Decoration</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div class=&quot;container&quot; style=&quot;display: flex; flex-direction: row; align-items: center;&quot;&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; font-size: 24dp; font-weight: bold; color: white; background-color: #444&quot;&gt;Font Size & Weight&lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; line-height: 2; background-color: #444&quot;&gt;Line Height&lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; text-align: center; background-color: #444&quot;&gt;Text Align&lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; text-decoration: underline; background-color: #444&quot;&gt;Text Decoration&lt;/div&gt;
+    &lt;/div&gt; "></textarea>
+            <h3>Font Effects (RmlUi Property)</h3>
+            <div>
+                <div class="container" style="display: flex; flex-direction: row; background-color: #808080; align-items: center;">
+                    <div style="font-effect: outline(2dp black); padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp;">
+                    Outline</div>
+                    <div style="font-effect: shadow(2dp 2dp black); padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp;">
+                    Shadow</div>
+                    <div style="font-effect: blur(3dp #ed5); padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp;">
+                    Blur</div>
+                    <div style="font-effect: blur(3dp #ed5); padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp; color: #00000000;">
+                    Blur<br />(seethru font)</div>
+                    <div style="font-effect: glow( 3dp 1dp #ee9 ); font-size: 2em; color: #aaaaaa; padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp;">
+                    Glow</div>
+                    <div style="font-effect: glow(2dp 4dp 2dp 3dp #644); padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp; color: #eedd55;">
+                    Glow (Offset)</div>
+                    <div style="font-effect: outline(2dp black), glow(2dp 4dp 2dp 3dp #644); padding-top: 4dp; padding-right: 4dp; padding-bottom: 4dp; padding-left: 4dp;">
+                    Outline + Glow</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div class=&quot;container&quot; style=&quot;display: flex; flex-direction: row; align-items: center; background-color: gray;&quot;&gt;
+      &lt;div style=&quot;padding: 4dp; font-effect: outline(2dp black)&quot;&gt;Outline&lt;/div&gt;
+      &lt;div style=&quot;padding: 4dp; font-effect: shadow(2dp 2dp black)&quot;&gt;Shadow&lt;/div&gt;
+      &lt;div style=&quot;padding: 4dp; font-effect: blur(3dp #ed5)&quot;&gt;Blur&lt;/div&gt;
+      &lt;div style=&quot;padding: 4dp; color: transparent; font-effect: blur(3dp #ed5)&quot;&gt;Blur&lt;br/&gt;(seethru font)&lt;/div&gt;
+      &lt;div style=&quot;font-size: 2em; padding: 4dp; color: #AAA; font-effect: glow( 3dp 1dp #ee9 );&quot;&gt;Glow&lt;/div&gt;
+      &lt;div style=&quot;padding: 4dp; color: #ed5; font-effect: glow(2dp 4dp 2dp 3dp #644)&quot;&gt;Glow (Offset)&lt;/div&gt;
+      &lt;div style=&quot;padding: 4dp; font-effect: outline(2dp black), glow(2dp 4dp 2dp 3dp #644);&quot;&gt;Outline + Glow&lt;/div&gt;
+    &lt;/div&gt; "></textarea>
+        </panel>
+        <panel>
+            <h3>.rcss Keyframes</h3>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="/* Style code added dynamically using document:AppendToStyleSheet(rcss_code) */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-30dp); }
+    60% { transform: translateY(-15dp); }
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10dp); }
+    20%, 40%, 60%, 80% { transform: translateX(10dp); }
+}"></textarea>
+            <h3>Transform Animations</h3>
+            <div>
+                <div class="container" style="display: flex; flex-direction: row; align-items: center;">
+                <div style="width: 100dp; height: 100dp; border: 1dp white; background-color: #444; animation: 4s linear infinite spin;">Spin</div>
+                <div style="animation: 2s linear-out infinite pulse; background-color: #444444; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">Pulse</div>
+                <div style="animation: 2s linear-out infinite bounce; background-color: #444444; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">Bounce</div>
+                <div style="animation: 2s linear-out infinite shake; background-color: #444444; width: 100dp; height: 100dp; border-bottom-color: #ffffff; border-left-color: #ffffff; border-right-width: 1dp; border-bottom-width: 1dp; border-left-width: 1dp; border-top-color: #ffffff; border-right-color: #ffffff; border-top-width: 1dp;">Shake</div>
+            </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div class=&quot;container&quot; style=&quot;display: flex; flex-direction: row; align-items: center;&quot;&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #444; animation: 4s linear infinite spin;&quot;&gt;Spin&lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #444; animation: 2s linear infinite pulse;&quot;&gt;Pulse&lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #444; animation: 2s linear infinite bounce;&quot;&gt;Bounce&lt;/div&gt;
+      &lt;div style=&quot;width: 100dp; height: 100dp; border: 1dp white; background-color: #444; animation: 2s linear infinite shake;&quot;&gt;Shake&lt;/div&gt;
+    &lt;/div&gt;"></textarea>
+            <h3>.rcss Transition Classes</h3>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="/* Style code added dynamically using document:AppendToStyleSheet(rcss_code) */
+.transition-ex-1, .transition-ex-2, .transition-ex-3 {
+    width: 100dp; 
+    height: 100dp; 
+    border: 1dp white;
+    background-color: #444;
+    color: white;
+}
+.transition-ex-1 {
+    transition: 2s transform;
+}
+.transition-ex-1:hover {
+    transform: rotate(180deg);
+}
+.transition-ex-2 {
+    transition: transform 2s, background-color 2s;
+}
+.transition-ex-2:hover {
+    transform: rotate(180deg);
+    background-color: #888;
+}
+.transition-ex-3 {
+    transition: transform 2s, background-color 2s, color 2s;
+}
+.transition-ex-3:hover {
+    transform: rotate(180deg);
+    background-color: #888;
+    color: blue;
+}"></textarea>
+            <h3>.rcss Transitions</h3>
+            <div>
+                <div class="container" style="display: flex; flex-direction: row; align-items: center;">
+                    <div class="transition-ex-1">Hover Me</div>
+                    <div class="transition-ex-2">Hover Me</div>
+                    <div class="transition-ex-3">Hover Me</div>
+                </div>
+            </div>
+            <h4>Code</h4>
+            <textarea class="example-code" rows="5" style="drag: drag; tab-index: auto; white-space: pre-wrap; word-break: break-word; text-transform: none; overflow-y: auto; clip: auto; overflow-x: hidden;" value="&lt;div class=&quot;container&quot; style=&quot;display: flex; flex-direction: row; align-items: center;&quot;&gt;
+      &lt;div class=&quot;transition-ex-1&quot;&gt;Hover Me&lt;/div&gt;
+      &lt;div class=&quot;transition-ex-2&quot;&gt;Hover Me&lt;/div&gt;
+      &lt;div class=&quot;transition-ex-3&quot;&gt;Hover Me&lt;/div&gt;
+    &lt;/div&gt;"></textarea>
+            </panel>
+        </tabset>
+    </body>
+</rml>
